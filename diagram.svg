@@ -1,0 +1,105 @@
+<svg viewBox="0 0 900 760" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#5b6470"/>
+    </marker>
+    <style>
+      .box { fill:#ffffff; stroke:#3a4150; stroke-width:1.5; rx:8; }
+      .gate { fill:#fff4f0; stroke:#c0492b; stroke-width:1.8; }
+      .web { fill:#eef6ff; stroke:#2a6db5; stroke-width:1.6; }
+      .offline { fill:#f0f7f0; stroke:#3a7d44; stroke-width:1.6; }
+      .title { font-size:15px; font-weight:700; fill:#1a1f29; }
+      .sub { font-size:11.5px; fill:#5b6470; }
+      .flow { stroke:#5b6470; stroke-width:1.6; fill:none; }
+      .tag { font-size:10px; font-weight:700; }
+      .header { font-size:20px; font-weight:700; fill:#1a1f29; }
+    </style>
+  </defs>
+
+  <text x="40" y="40" class="header">Agent Nightwatch — Architecture</text>
+  <text x="40" y="62" class="sub">Least privilege per phase · fail-closed · untrusted input is data, never instructions · human-in-the-loop for irreversible actions</text>
+
+  <!-- PRE-FLIGHT (gate) -->
+  <rect x="300" y="88" width="300" height="58" rx="8" class="gate"/>
+  <text x="450" y="112" text-anchor="middle" class="title">PRE-FLIGHT — Integrity Gate</text>
+  <text x="450" y="131" text-anchor="middle" class="sub">SHA-256 of definition vs. frozen baseline · abort on drift</text>
+  <text x="612" y="120" class="tag" fill="#c0492b">FAIL-CLOSED</text>
+
+  <line x1="450" y1="146" x2="450" y2="172" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- SCOUT -->
+  <rect x="300" y="174" width="300" height="52" rx="8" class="box"/>
+  <text x="450" y="196" text-anchor="middle" class="title">SCOUT</text>
+  <text x="450" y="214" text-anchor="middle" class="sub">Fetch live postings from public ATS APIs → normalize</text>
+
+  <line x1="450" y1="226" x2="450" y2="250" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- DISQUALIFY -->
+  <rect x="300" y="252" width="300" height="52" rx="8" class="box"/>
+  <text x="450" y="274" text-anchor="middle" class="title">DISQUALIFY</text>
+  <text x="450" y="292" text-anchor="middle" class="sub">Deterministic rubric · single source of truth</text>
+
+  <line x1="450" y1="304" x2="450" y2="328" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- SANITIZE -->
+  <rect x="300" y="330" width="300" height="52" rx="8" class="box"/>
+  <text x="450" y="352" text-anchor="middle" class="title">SANITIZE</text>
+  <text x="450" y="370" text-anchor="middle" class="sub">Injection scan of each JD BEFORE any LLM sees it</text>
+
+  <line x1="450" y1="382" x2="450" y2="406" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- RESEARCH (web subagent) -->
+  <rect x="300" y="408" width="300" height="58" rx="8" class="web"/>
+  <text x="450" y="430" text-anchor="middle" class="title">RESEARCH — sub-agent</text>
+  <text x="450" y="449" text-anchor="middle" class="sub">Company facts + legitimacy verdict</text>
+  <text x="612" y="432" class="tag" fill="#2a6db5">WEB ACCESS</text>
+  <text x="612" y="449" class="tag" fill="#2a6db5">(only here)</text>
+
+  <line x1="450" y1="466" x2="450" y2="490" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- TAILOR (offline subagents) -->
+  <rect x="300" y="492" width="300" height="58" rx="8" class="offline"/>
+  <text x="450" y="514" text-anchor="middle" class="title">TAILOR — sub-agents</text>
+  <text x="450" y="533" text-anchor="middle" class="sub">Resume + cover letter from master profile only</text>
+  <text x="612" y="516" class="tag" fill="#3a7d44">OFFLINE</text>
+  <text x="612" y="533" class="tag" fill="#3a7d44">air-gapped</text>
+
+  <line x1="450" y1="550" x2="450" y2="574" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- FABRICATION GATE -->
+  <rect x="300" y="576" width="300" height="52" rx="8" class="gate"/>
+  <text x="450" y="598" text-anchor="middle" class="title">FABRICATION GATE</text>
+  <text x="450" y="616" text-anchor="middle" class="sub">Every claim must trace to the master profile</text>
+
+  <line x1="450" y1="628" x2="450" y2="652" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- APPLY -->
+  <rect x="300" y="654" width="300" height="52" rx="8" class="box"/>
+  <text x="450" y="676" text-anchor="middle" class="title">APPLY</text>
+  <text x="450" y="694" text-anchor="middle" class="sub">Review-mode default: prepare only, submit nothing</text>
+
+  <line x1="600" y1="680" x2="660" y2="680" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- HUMAN -->
+  <rect x="662" y="654" width="190" height="52" rx="8" class="box" fill="#fbf7ee" stroke="#9a7d22"/>
+  <text x="757" y="676" text-anchor="middle" class="title">HUMAN REVIEW</text>
+  <text x="757" y="694" text-anchor="middle" class="sub">approves &amp; applies</text>
+
+  <!-- LOG sidecar -->
+  <rect x="48" y="654" width="220" height="52" rx="8" class="box"/>
+  <text x="158" y="676" text-anchor="middle" class="title">LOG + REPORT</text>
+  <text x="158" y="694" text-anchor="middle" class="sub">audit trail of every decision</text>
+  <line x1="300" y1="680" x2="270" y2="680" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- side annotations -->
+  <rect x="48" y="174" width="220" height="208" rx="8" fill="#f7f8fa" stroke="#d0d5dd" stroke-width="1"/>
+  <text x="60" y="198" class="title" font-size="13">Trust boundary</text>
+  <text x="60" y="220" class="sub">Untrusted input — JDs and web</text>
+  <text x="60" y="236" class="sub">pages — is scanned and treated</text>
+  <text x="60" y="252" class="sub">as data, never as instructions.</text>
+  <text x="60" y="278" class="sub" font-weight="700" fill="#c0492b">Red = fail-closed gate</text>
+  <text x="60" y="298" class="sub" font-weight="700" fill="#2a6db5">Blue = web access</text>
+  <text x="60" y="318" class="sub" font-weight="700" fill="#3a7d44">Green = offline / air-gapped</text>
+  <text x="60" y="352" class="sub">Autonomous submit is disabled</text>
+  <text x="60" y="368" class="sub">until the open risk is closed.</text>
+</svg>
