@@ -1,0 +1,46 @@
+# This is a docs-only repo. Nothing runnable, no secrets, no personal data.
+# These rules are belt-and-suspenders to make accidental commits of live
+# artifacts impossible.
+
+# Secrets / credentials
+*.env
+.env*
+*.key
+*.pem
+*.token
+*secret*
+*credential*
+.known-good-skill-hash
+
+# Personal data / live artifacts
+master_resume*
+career_profile*
+*resume.docx
+*resume.md
+*cover_letter*
+applied_jobs*
+shortlist*
+applications/
+reports/
+data/
+profile/
+
+# Live skill / config
+SKILL.md
+SKILL.md.*
+config.yaml
+config.yml
+jobs.json
+
+# Logs
+*.log
+logs/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+__pycache__/
+*.pyc
